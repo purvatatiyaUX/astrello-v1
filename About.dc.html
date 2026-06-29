@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Rubik:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;overflow-x:clip;}
+  body{margin:0;background:#0d1320;color:#edeff3;font-family:'Rubik',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;}
+  ::selection{background:rgba(201,164,92,0.3);color:#fff;}
+  .ast-reveal{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+  .ast-reveal.ast-hidden{opacity:0;transform:translateY(26px);}
+  .ast-reveal.ast-in{opacity:1;transform:none;}
+  @keyframes ast-kenburns{0%{transform:scale(1.01) translate(0,0);}100%{transform:scale(1.07) translate(0,-1.6%);}}
+  @keyframes ast-blobA{0%{transform:translate(-18%,-12%) scale(1);}50%{transform:translate(12%,8%) scale(1.18);}100%{transform:translate(-18%,-12%) scale(1);}}
+  @keyframes ast-blobB{0%{transform:translate(20%,14%) scale(1.1);}50%{transform:translate(-14%,-6%) scale(0.9);}100%{transform:translate(20%,14%) scale(1.1);}}
+  @keyframes ast-ctaspin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){.ast-cta-blob,.ast-cta-spin{animation:none!important;}}
+  .ast-navlink{position:relative;color:#b8c0cc;text-decoration:none;font-size:14px;font-weight:400;transition:color .25s ease;}
+  .ast-navlink:hover{color:#edeff3;}
+  .ast-navlink::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:#c9a45c;transform:scaleX(0);transform-origin:left;transition:transform .3s ease;}
+  .ast-navlink:hover::after{transform:scaleX(1);}
+  .ast-navlink.ast-current{color:#edeff3;}
+  .ast-navlink.ast-current::after{transform:scaleX(1);}
+  .ast-cta{position:relative;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease,background .25s ease;}
+  .ast-cta:hover{transform:translateY(-2px);}
+  .ast-ghost{transition:background .25s ease,border-color .25s ease,transform .3s ease;}
+  .ast-ghost:hover{background:rgba(255,255,255,0.05);transform:translateY(-2px);}
+  @media (max-width:860px){.ast-nav-links{display:none!important;}}
+  .ast-wrap{max-width:1232px;margin:0 auto;padding:0 24px;}
+  .ast-eyebrow{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:11.5px;letter-spacing:3.23px;color:#c9a45c;text-transform:uppercase;}
+  .ast-h2{font-family:'Rubik',sans-serif;font-weight:300;font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-1.1px;color:#edeff3;margin:0;text-wrap:balance;}
+  .ast-card{background:linear-gradient(180deg,#1a2438 0%,#131b2c 100%);box-shadow:inset 0 0 0 1px #243044,0 24px 60px -28px rgba(0,0,0,0.7);border-radius:16px;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease;}
+  .ast-split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  @media (max-width:900px){.ast-split{grid-template-columns:1fr;gap:36px;}}
+  .ast-stats-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  @media (max-width:720px){.ast-stats-4{grid-template-columns:repeat(2,1fr);row-gap:36px;}}
+  .ast-grid-3{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  @media (max-width:760px){.ast-grid-3{grid-template-columns:1fr;}}
+  .ast-fcard{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease;}
+  .ast-fcard:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(201,164,92,0.35),0 30px 70px -34px rgba(0,0,0,0.8)!important;}
+  .ast-fcard:hover .ast-ficon{background:rgba(201,164,92,0.12)!important;box-shadow:inset 0 0 0 1px rgba(201,164,92,0.5)!important;}
+  .ast-flink{color:#7c8698;text-decoration:none;font-size:14px;transition:color .2s ease;}
+  .ast-flink:hover{color:#edeff3;}
+  .ast-foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;}
+  @media (max-width:820px){.ast-foot-grid{grid-template-columns:1fr 1fr;gap:36px;}}
+  @media (max-width:520px){.ast-foot-grid{grid-template-columns:1fr;gap:32px;}}
+  @media (max-width:600px){.ast-hbr{display:none;}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}.ast-reveal{opacity:1!important;transform:none!important;}}
+</style>
+</helmet>
+<div data-screen-label="Astrello — About" style="position:relative;width:100%;background:#0d1320;color:#edeff3;font-family:'Rubik',sans-serif;">
+
+  <!-- ============ NAV ============ -->
+  <header style="position:fixed;top:16px;left:0;right:0;z-index:100;display:flex;justify-content:center;padding:0 16px;pointer-events:none;">
+    <nav style="position:relative;pointer-events:auto;width:100%;max-width:1024px;height:58px;display:flex;align-items:center;gap:8px;padding:0 9px 0 21px;border-radius:9999px;background:rgba(13,19,32,0.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(36,48,68,0.6);">
+      <a href="Astrello.dc.html#top" style="display:flex;align-items:center;gap:9px;text-decoration:none;">
+        <span style="display:inline-flex;width:21px;height:21px;color:#c9a45c;">
+          <svg viewBox="0 0 25 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M 10.816 0.006 L 15.17 8.287 L 0 23.999 Z"></path><path d="M 20.162 17.555 L 24.361 23.999 L 16.602 23.999 L 11.126 14.324 Z"></path></svg>
+        </span>
+        <span style="font-weight:600;font-size:18.4px;letter-spacing:-0.18px;color:#edeff3;">Astrello</span>
+      </a>
+      <div class="ast-nav-links" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:30px;">
+        <a class="ast-navlink" href="Product.dc.html">Product</a>
+        <a class="ast-navlink" href="Astrello.dc.html#platform">Platform</a>
+        <a class="ast-navlink" href="Astrello.dc.html#audiences">Who it's for</a>
+        <a class="ast-navlink" href="Astrello.dc.html#proof">Proof</a>
+        <a class="ast-navlink ast-current" href="About.dc.html">About</a>
+      </div>
+      <a class="ast-cta" href="Astrello.dc.html#demo" style="margin-left:auto;display:flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:14px;font-weight:500;text-decoration:none;">Book a demo</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section data-hero style="position:relative;width:100%;min-height:620px;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:default;">
+    <div style="position:absolute;left:50%;top:-6%;transform:translateX(-50%);width:1100px;max-width:120%;height:680px;border-radius:9999px;background:radial-gradient(50% 50% at 50% 50%,rgba(91,141,217,0.16) 0%,rgba(91,141,217,0) 70%);pointer-events:none;z-index:0;"></div>
+    <div style="position:absolute;left:50%;top:2%;transform:translateX(-50%);width:760px;max-width:90%;height:520px;border-radius:9999px;background:radial-gradient(50% 50% at 50% 50%,rgba(201,164,92,0.12) 0%,rgba(201,164,92,0) 70%);pointer-events:none;z-index:0;"></div>
+    <canvas data-hero-canvas style="position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 15%,#000 85%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 15%,#000 85%,transparent 100%);"></canvas>
+    <div data-hero-content style="position:relative;z-index:2;width:100%;max-width:920px;padding:172px 24px 96px;text-align:center;will-change:transform;">
+      <div class="ast-reveal ast-eyebrow" style="margin-bottom:26px;">About Astrello</div>
+      <h1 class="ast-reveal" style="margin:0;font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(36px,5.4vw,68px);line-height:1.06;letter-spacing:-1.8px;color:#ffffff;">When teams know what matters, <br class="ast-hbr"><span style="color:#c9a45c;">care moves faster.</span></h1>
+      <p class="ast-reveal" style="margin:26px auto 0;max-width:660px;font-weight:300;font-size:18px;line-height:1.625;color:#b8c0cc;">Astrello is the team behind Care Compass — operators who carried value-based risk for more than a decade, then built the population health platform we wished we'd had. This is how it started, and what we stand for.</p>
+      <div class="ast-reveal" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:36px;">
+        <a class="ast-cta" href="Astrello.dc.html#demo" style="display:flex;align-items:center;justify-content:center;height:54px;padding:0 32px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 14px 50px -16px rgba(201,164,92,0.6);">Book a demo</a>
+        <a class="ast-ghost" href="Astrello.dc.html#top" style="display:flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:9999px;background:rgba(255,255,255,0.02);color:#edeff3;font-size:16px;font-weight:400;text-decoration:none;box-shadow:inset 0 0 0 1px #34425c;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.5 8h-9M7.5 4l-4 4 4 4" stroke="#edeff3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Back to home
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MISSION PULL-QUOTE ============ -->
+  <section style="width:100%;">
+    <div class="ast-wrap" style="padding:96px 24px;">
+      <div class="ast-reveal" style="position:relative;max-width:920px;margin:0 auto;text-align:center;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:3.23px;color:#c9a45c;text-transform:uppercase;">Our mission</div>
+        <p style="margin:30px auto 0;max-width:840px;font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(26px,3.4vw,40px);line-height:1.32;letter-spacing:-0.9px;color:#edeff3;text-wrap:balance;">We built the platform we needed to run our own network. Then we made it available to <span style="color:#c9a45c;">yours.</span></p>
+        <div style="margin:34px auto 0;width:48px;height:3px;border-radius:9999px;background:linear-gradient(90deg,#c9a45c,#9a7a3a);"></div>
+        <div style="margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:10.6px;letter-spacing:1.7px;color:#7c8698;">Operating in value-based care since 2012</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORIGIN STORY ============ -->
+  <section style="width:100%;background:rgba(19,27,44,0.3);border-top:1px solid #243044;border-bottom:1px solid #243044;">
+    <div class="ast-wrap" style="padding:96px 24px;">
+      <div class="ast-split" style="grid-template-columns:1.12fr 0.88fr;align-items:start;">
+        <div>
+          <div class="ast-reveal ast-eyebrow">The origin</div>
+          <h2 class="ast-h2 ast-reveal" style="margin-top:22px;">Built by operators, not vendors.</h2>
+          <p class="ast-reveal" style="margin:26px 0 0;font-size:16px;line-height:1.7;color:#b8c0cc;">Care Compass was not built by a software company guessing at clinical workflows. It was built inside a network that has managed more than 250,000 lives across MSSP, Enhanced, and ACO REACH since 2012 — by the team accountable for its performance.</p>
+          <p class="ast-reveal" style="margin:20px 0 0;font-size:16px;line-height:1.7;color:#b8c0cc;">We carried the risk, chased the gaps, and lived the last-mile problem every day. The dashboards told us what was wrong; nothing helped us do something about it. So we built the missing piece ourselves — population health that lives inside the chart, surfaces the patients who matter, and turns insight into action without a single export.</p>
+          <p class="ast-reveal" style="margin:20px 0 0;font-size:16px;line-height:1.7;color:#b8c0cc;">Then we hardened it across more than 250,000 lives before anyone tried to sell it. By the time Care Compass left the building, it had already proven itself in the one place that matters: real performance, on real contracts.</p>
+        </div>
+        <div class="ast-reveal ast-card" style="align-self:start;padding:34px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.6px;letter-spacing:1.9px;color:#7c8698;text-transform:uppercase;">Where it was forged</div>
+          <div style="margin-top:24px;display:flex;flex-direction:column;gap:0;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #243044;"><span style="font-size:15px;color:#b8c0cc;">Lives managed</span><span style="font-family:'Inter',sans-serif;font-size:22px;font-weight:300;color:#c9a45c;">250K+</span></div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #243044;"><span style="font-size:15px;color:#b8c0cc;">Contracts</span><span style="font-family:'Inter',sans-serif;font-size:16px;font-weight:400;color:#edeff3;text-align:right;">MSSP · Enhanced · REACH</span></div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #243044;"><span style="font-size:15px;color:#b8c0cc;">Operating since</span><span style="font-family:'Inter',sans-serif;font-size:22px;font-weight:300;color:#c9a45c;">2012</span></div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;"><span style="font-size:15px;color:#b8c0cc;">Built for</span><span style="font-family:'Inter',sans-serif;font-size:16px;font-weight:400;color:#edeff3;text-align:right;">Risk-bearing groups</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BY THE NUMBERS ============ -->
+  <section style="width:100%;">
+    <div class="ast-wrap" style="padding:96px 24px;text-align:center;">
+      <div class="ast-reveal ast-eyebrow">By the numbers</div>
+      <h2 class="ast-h2 ast-reveal" style="margin-top:22px;">A decade of carrying the risk.</h2>
+      <div class="ast-stats-4 ast-reveal" style="margin-top:52px;text-align:left;">
+        <div style="border-top:2px solid #c9a45c;padding-top:22px;"><div style="font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(34px,4vw,50px);letter-spacing:-1.4px;color:#edeff3;">2012</div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#7c8698;">Operating in value-based care since</div></div>
+        <div style="border-top:2px solid #c9a45c;padding-top:22px;"><div style="font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(34px,4vw,50px);letter-spacing:-1.4px;color:#edeff3;">250K+</div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#7c8698;">Lives managed across the network</div></div>
+        <div style="border-top:2px solid #c9a45c;padding-top:22px;"><div style="font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(34px,4vw,50px);letter-spacing:-1.4px;color:#edeff3;">$200M+</div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#7c8698;">Shared savings generated</div></div>
+        <div style="border-top:2px solid #c9a45c;padding-top:22px;"><div style="font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(34px,4vw,50px);letter-spacing:-1.4px;color:#edeff3;">90%</div><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#7c8698;">Average quality score</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRINCIPLES ============ -->
+  <section style="width:100%;background:rgba(19,27,44,0.2);border-top:1px solid #243044;border-bottom:1px solid #243044;">
+    <div class="ast-wrap" style="padding:96px 24px;">
+      <div style="text-align:center;">
+        <div class="ast-reveal ast-eyebrow">What we stand for</div>
+        <h2 class="ast-h2 ast-reveal" style="margin-top:22px;">Four principles we build on.</h2>
+        <p class="ast-reveal" style="max-width:660px;margin:22px auto 0;font-size:18px;line-height:1.6;color:#b8c0cc;">They are not slogans. They are the constraints we ran our own network under — and the reasons Care Compass works the way it does.</p>
+      </div>
+      <div class="ast-grid-3" style="margin-top:52px;">
+        <div class="ast-reveal ast-card ast-fcard" style="padding:30px;">
+          <span class="ast-ficon" style="display:inline-flex;width:46px;height:46px;border-radius:12px;background:rgba(201,164,92,0.08);box-shadow:inset 0 0 0 1px rgba(201,164,92,0.28);align-items:center;justify-content:center;color:#c9a45c;transition:background .35s ease,box-shadow .35s ease;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <h3 style="margin:22px 0 0;font-family:'Rubik',sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.4px;color:#edeff3;">We ran the network first</h3>
+          <p style="margin:12px 0 0;font-size:15px;line-height:1.65;color:#b8c0cc;">We carried the downside risk before we ever wrote a line of product. Every workflow is shaped by what it actually takes to manage a panel.</p>
+        </div>
+        <div class="ast-reveal ast-card ast-fcard" style="padding:30px;">
+          <span class="ast-ficon" style="display:inline-flex;width:46px;height:46px;border-radius:12px;background:rgba(201,164,92,0.08);box-shadow:inset 0 0 0 1px rgba(201,164,92,0.28);align-items:center;justify-content:center;color:#c9a45c;transition:background .35s ease,box-shadow .35s ease;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM4 9h16M8 5v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <h3 style="margin:22px 0 0;font-family:'Rubik',sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.4px;color:#edeff3;">Built in the chart, not beside it</h3>
+          <p style="margin:12px 0 0;font-size:15px;line-height:1.65;color:#b8c0cc;">Insight that lives in a separate dashboard never gets acted on. Care Compass surfaces the next step where the work already happens.</p>
+        </div>
+        <div class="ast-reveal ast-card ast-fcard" style="padding:30px;">
+          <span class="ast-ficon" style="display:inline-flex;width:46px;height:46px;border-radius:12px;background:rgba(201,164,92,0.08);box-shadow:inset 0 0 0 1px rgba(201,164,92,0.28);align-items:center;justify-content:center;color:#c9a45c;transition:background .35s ease,box-shadow .35s ease;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5.2 5.5.8-4 3.9 1 5.6L12 21l-5 2.5 1-5.6-4-3.9 5.5-.8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <h3 style="margin:22px 0 0;font-family:'Rubik',sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.4px;color:#edeff3;">Proven before it was sold</h3>
+          <p style="margin:12px 0 0;font-size:15px;line-height:1.65;color:#b8c0cc;">We hardened the platform across 250,000+ lives on live contracts. Nothing ships until it has earned its place in real performance.</p>
+        </div>
+        <div class="ast-reveal ast-card ast-fcard" style="padding:30px;">
+          <span class="ast-ficon" style="display:inline-flex;width:46px;height:46px;border-radius:12px;background:rgba(201,164,92,0.08);box-shadow:inset 0 0 0 1px rgba(201,164,92,0.28);align-items:center;justify-content:center;color:#c9a45c;transition:background .35s ease,box-shadow .35s ease;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <h3 style="margin:22px 0 0;font-family:'Rubik',sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.4px;color:#edeff3;">Accountable for performance</h3>
+          <p style="margin:12px 0 0;font-size:15px;line-height:1.65;color:#b8c0cc;">We are measured by the same outcomes you are — quality scores, shared savings, readmissions. That is the only scoreboard that counts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section style="position:relative;width:100%;overflow:hidden;background:rgba(19,27,44,0.3);border-top:1px solid #243044;">
+    <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+      <div class="ast-cta-spin" style="position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;transform-origin:center;background:conic-gradient(from 0deg, rgba(201,164,92,0) 0deg, rgba(201,164,92,0.10) 70deg, rgba(91,141,217,0) 150deg, rgba(91,141,217,0.10) 220deg, rgba(201,164,92,0) 320deg);transform:translate(-50%,-50%);animation:ast-ctaspin 48s linear infinite;opacity:.6;"></div>
+      <div class="ast-cta-blob" style="position:absolute;left:8%;top:-30%;width:560px;max-width:60%;aspect-ratio:1;border-radius:9999px;background:radial-gradient(50% 50% at 50% 50%,rgba(201,164,92,0.20),rgba(201,164,92,0) 70%);filter:blur(8px);animation:ast-blobA 22s ease-in-out infinite;"></div>
+      <div class="ast-cta-blob" style="position:absolute;right:6%;bottom:-34%;width:600px;max-width:64%;aspect-ratio:1;border-radius:9999px;background:radial-gradient(50% 50% at 50% 50%,rgba(91,141,217,0.18),rgba(91,141,217,0) 70%);filter:blur(8px);animation:ast-blobB 28s ease-in-out infinite;"></div>
+    </div>
+    <div class="ast-wrap" style="position:relative;z-index:1;padding:104px 24px;text-align:center;">
+      <div class="ast-reveal ast-eyebrow">See it for yourself</div>
+      <h2 class="ast-h2 ast-reveal" style="margin-top:22px;">See Care Compass on your own population.</h2>
+      <p class="ast-reveal" style="max-width:600px;margin:22px auto 0;font-size:18px;line-height:1.6;color:#b8c0cc;">Thirty minutes, your data, no slideware — a walkthrough run by the people who carried the risk.</p>
+      <div class="ast-reveal" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:34px;">
+        <a class="ast-cta" href="Astrello.dc.html#demo" style="display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 34px;border-radius:9999px;background:#c9a45c;color:#0d1320;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 14px 50px -16px rgba(201,164,92,0.6);">Book your free demo</a>
+        <a class="ast-ghost" href="Astrello.dc.html#platform" style="display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:9999px;background:rgba(255,255,255,0.02);color:#edeff3;font-size:16px;font-weight:400;text-decoration:none;box-shadow:inset 0 0 0 1px #34425c;">Explore the platform
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="#edeff3" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="width:100%;background:rgba(19,27,44,0.4);border-top:1px solid #243044;">
+    <div class="ast-wrap" style="padding:64px 24px 40px;">
+      <div class="ast-foot-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;"><span style="display:inline-flex;width:24px;height:24px;color:#c9a45c;"><svg viewBox="0 0 25 24" width="24" height="24" fill="currentColor"><path d="M 10.816 0.006 L 15.17 8.287 L 0 23.999 Z"></path><path d="M 20.162 17.555 L 24.361 23.999 L 16.602 23.999 L 11.126 14.324 Z"></path></svg></span><span style="font-weight:600;font-size:20px;letter-spacing:-0.2px;color:#edeff3;">Astrello</span></div>
+          <p style="margin:20px 0 0;max-width:300px;font-size:14px;line-height:1.65;color:#7c8698;">The population health platform that turns insight into action. Care Compass is built by Astrello, born inside a value-based care network operating since 2012.</p>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.6px;font-weight:500;letter-spacing:1.9px;color:#7c8698;text-transform:uppercase;">Platform</div>
+          <div style="margin-top:18px;display:flex;flex-direction:column;gap:13px;">
+            <a class="ast-flink" href="Astrello.dc.html#platform">Command center</a>
+            <a class="ast-flink" href="Astrello.dc.html#intelligence">Care Compass GPT</a>
+            <a class="ast-flink" href="Astrello.dc.html#audiences">Who it's for</a>
+            <a class="ast-flink" href="Astrello.dc.html#proof">Proof</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.6px;font-weight:500;letter-spacing:1.9px;color:#7c8698;text-transform:uppercase;">Company</div>
+          <div style="margin-top:18px;display:flex;flex-direction:column;gap:13px;">
+            <a class="ast-flink" href="About.dc.html">About</a>
+            <a class="ast-flink" href="Astrello.dc.html#demo">Book a demo</a>
+            <a class="ast-flink" href="mailto:support@astrello.ai">Email support@astrello.ai</a>
+            <a class="ast-flink" href="tel:5614760400">(561) 476-0400</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.6px;font-weight:500;letter-spacing:1.9px;color:#7c8698;text-transform:uppercase;">Legal</div>
+          <div style="margin-top:18px;display:flex;flex-direction:column;gap:13px;">
+            <a class="ast-flink" href="#">Privacy Policy</a>
+            <a class="ast-flink" href="#">Terms &amp; Conditions</a>
+            <a class="ast-flink" href="#">SMS Terms</a>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:48px;padding-top:25px;border-top:1px solid #243044;font-size:12px;color:#7c8698;">© 2026 Astrello. All rights reserved.</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this.setupReveal();
+    this.setupHeroVideo();
+    this.setupHeroParallax();
+    this.setupHeroParticles();
+    import('./dash-anim.js').then(m => m.initDashAnim({
+      countScopes: ['.ast-stats-4', '.ast-card']
+    })).catch(() => {});
+  }
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._revealSafety) clearTimeout(this._revealSafety);
+    if (this._heroRaf) cancelAnimationFrame(this._heroRaf);
+    if (this._partRaf) cancelAnimationFrame(this._partRaf);
+    if (this._partResize) window.removeEventListener('resize', this._partResize);
+    if (this._heroEl) {
+      this._heroEl.removeEventListener('pointermove', this._heroMove);
+      this._heroEl.removeEventListener('pointerleave', this._heroLeave);
+      if (this._partMove) this._heroEl.removeEventListener('pointermove', this._partMove);
+      if (this._partLeave) this._heroEl.removeEventListener('pointerleave', this._partLeave);
+    }
+  }
+  // ---- Hero background video ----
+  setupHeroVideo() {
+    const v = document.querySelector('[data-hero-video]');
+    if (!v || v.dataset.built) return; v.dataset.built = '1';
+    v.muted = true;
+    v.defaultMuted = true;
+    v.loop = true;
+    const tryPlay = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    tryPlay();
+    v.addEventListener('canplay', tryPlay);
+    v.addEventListener('ended', () => { try { v.currentTime = 0; } catch (e) {} tryPlay(); });
+    v.addEventListener('stalled', tryPlay);
+    v.addEventListener('pause', () => { if (!v.ended && document.visibilityState === 'visible') tryPlay(); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tryPlay(); });
+  }
+  // ---- Interactive hero: pointer parallax + cursor glow ----
+  setupHeroParallax() {
+    const hero = document.querySelector('[data-hero]');
+    if (!hero || hero.dataset.pxBuilt) return; hero.dataset.pxBuilt = '1';
+    const bg = hero.querySelector('[data-hero-bg]');
+    const glow = hero.querySelector('[data-hero-glow]');
+    const content = hero.querySelector('[data-hero-content]');
+    const mm = window.matchMedia;
+    const reduce = mm && mm('(prefers-reduced-motion: reduce)').matches;
+    const fine = mm && mm('(hover: hover) and (pointer: fine)').matches;
+    if (reduce || !fine) return; // leave static on touch / reduced-motion (Ken Burns still drifts)
+    // CSS transitions smooth the motion; the handler sets targets directly so the
+    // effect never depends on requestAnimationFrame being un-throttled.
+    if (bg) bg.style.transition = 'transform .4s cubic-bezier(.16,1,.3,1)';
+    if (content) content.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1)';
+    if (glow) glow.style.transition = 'opacity .45s ease';
+    this._heroMove = (e) => {
+      const r = hero.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const nx = Math.max(-0.5, Math.min(0.5, px - 0.5));
+      const ny = Math.max(-0.5, Math.min(0.5, py - 0.5));
+      if (bg) bg.style.transform = 'translate(' + (-nx * 28).toFixed(1) + 'px,' + (-ny * 28).toFixed(1) + 'px)';
+    };
+    this._heroLeave = () => {
+      if (bg) bg.style.transform = 'translate(0,0)';
+    };
+    hero.addEventListener('pointermove', this._heroMove);
+    hero.addEventListener('pointerleave', this._heroLeave);
+    this._heroEl = hero;
+  }
+  // ---- Interactive hero: animated golden particle network ----
+  setupHeroParticles() {
+    const hero = document.querySelector('[data-hero]');
+    const canvas = hero && hero.querySelector('[data-hero-canvas]');
+    if (!canvas || canvas.dataset.built) return; canvas.dataset.built = '1';
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const mm = window.matchMedia;
+    const reduce = mm && mm('(prefers-reduced-motion: reduce)').matches;
+    const fine = mm && mm('(hover: hover) and (pointer: fine)').matches;
+    const GOLD = '201,164,92';
+    const LINK = 132, MOUSE_LINK = 168, REPEL = 112;
+    let W = 0, H = 0, DPR = 1, nodes = [];
+    const mouse = { x: 0, y: 0, active: false };
+    const initNodes = () => {
+      const count = Math.round(Math.min(52, Math.max(24, (W * H) / 24000)));
+      nodes = [];
+      for (let i = 0; i < count; i++) {
+        nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16, r: Math.random() * 1.4 + 1.0 });
+      }
+    };
+    const resize = () => {
+      const r = hero.getBoundingClientRect();
+      W = r.width; H = r.height;
+      if (!W || !H) return;
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      initNodes();
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      for (const n of nodes) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < -24) n.x = W + 24; else if (n.x > W + 24) n.x = -24;
+        if (n.y < -24) n.y = H + 24; else if (n.y > H + 24) n.y = -24;
+        if (mouse.active) {
+          const dx = n.x - mouse.x, dy = n.y - mouse.y, d2 = dx * dx + dy * dy;
+          if (d2 < REPEL * REPEL && d2 > 0.01) { const d = Math.sqrt(d2); const f = (REPEL - d) / REPEL * 0.7; n.x += dx / d * f; n.y += dy / d * f; }
+        }
+      }
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+          if (d < LINK) { ctx.strokeStyle = 'rgba(' + GOLD + ',' + ((1 - d / LINK) * 0.10).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        }
+      }
+      if (mouse.active) {
+        for (const n of nodes) {
+          const dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot(dx, dy);
+          if (d < MOUSE_LINK) { ctx.strokeStyle = 'rgba(' + GOLD + ',' + ((1 - d / MOUSE_LINK) * 0.30).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        }
+      }
+      ctx.shadowColor = 'rgba(' + GOLD + ',0.4)'; ctx.shadowBlur = 4;
+      for (const n of nodes) { ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.2832); ctx.fillStyle = 'rgba(' + GOLD + ',0.42)'; ctx.fill(); }
+      ctx.shadowBlur = 0;
+    };
+    const loop = () => { draw(); this._partRaf = requestAnimationFrame(loop); };
+    if (fine && !reduce) {
+      this._partMove = (e) => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.active = true; };
+      this._partLeave = () => { mouse.active = false; };
+      hero.addEventListener('pointermove', this._partMove);
+      hero.addEventListener('pointerleave', this._partLeave);
+    }
+    this._partResize = () => resize();
+    window.addEventListener('resize', this._partResize);
+    resize();
+    if (reduce) { draw(); } else { loop(); }
+  }
+  setupReveal() {
+    const els = Array.from(document.querySelectorAll('.ast-reveal'));
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) return; // content is visible by default
+    els.forEach(e => e.classList.add('ast-hidden'));
+    const reveal = (el, delay) => {
+      el.style.transitionDelay = (delay || 0) + 'ms';
+      el.classList.remove('ast-hidden'); el.classList.add('ast-in');
+      // Frozen-transition fallback: in throttled preview/capture envs CSS transitions
+      // don't advance, leaving content stuck at opacity:0. Hard-reveal after the window.
+      setTimeout(() => {
+        if (getComputedStyle(el).opacity === '0') { el.style.transition = 'none'; el.style.opacity = '1'; el.style.transform = 'none'; }
+      }, 1000 + (delay || 0));
+    };
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const el = en.target;
+          const sibs = Array.from(el.parentElement ? el.parentElement.querySelectorAll(':scope > .ast-reveal') : []);
+          const idx = Math.max(0, sibs.indexOf(el));
+          reveal(el, Math.min(idx * 70, 350));
+          this._io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(e => this._io.observe(e));
+    // Robustness net: in offscreen/throttled environments the IntersectionObserver
+    // never fires and CSS transitions don't advance, leaving content stuck at
+    // opacity:0. A beat after mount, if any element that's on-screen by position is
+    // still transparent, the machinery is inert — hard-reveal everything inline.
+    const hardShow = (e) => { e.classList.remove('ast-hidden'); e.classList.add('ast-in'); e.style.transition = 'none'; e.style.opacity = '1'; e.style.transform = 'none'; };
+    this._revealSafety = setTimeout(() => {
+      const vh = window.innerHeight || 800;
+      const inView = els.filter(e => { const r = e.getBoundingClientRect(); return r.top < vh && r.bottom > 0; });
+      const broken = inView.length === 0 || inView.some(e => getComputedStyle(e).opacity === '0');
+      if (broken) { els.forEach(hardShow); if (this._io) this._io.disconnect(); }
+    }, 1000);
+  }
+}
+</script>
+</body>
+</html>
